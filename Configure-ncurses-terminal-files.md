@@ -15,6 +15,10 @@ Once files are copied you can use `setenv` command in your shell to choose the r
 The default one is **amiga-clib2**. This version supports 16 colors and it is working very well even if it has some flaws occasionally. 
 **amiga-clib2-mono** is the mono version but it has some problems when you scroll a line horizontally and exceed the last column.
 
+So for example to set **amiga-clib2** terminal, use:
+
+`setenv TERM amiga-clib2`
+
 Both files are created via **termcap.os4** file using `tic` command present into ncurses package.
 
 To use ncurses library, install or compile [ncurses](https://github.com/afxgroup/ncurses6.3) package and add -I{SDK_PATH}/local/clib2/ncurses to your makefile
