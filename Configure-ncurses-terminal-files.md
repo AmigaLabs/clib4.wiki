@@ -30,3 +30,5 @@ To compile ncurses use this configure command line:
 Replace _{SDK_PATH}_ with your SDK installation path.
 
 It is also possible to enable wide char support but since AmigaOS4 shell doesn't support unicode it is useless and charaters are rendered wrong.
+
+Make sure you have a _mono_ font set in Console prefs under OS4.
