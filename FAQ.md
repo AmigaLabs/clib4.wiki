@@ -1,1 +1,0 @@
-Clib2 FAQ
