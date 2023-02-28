@@ -21,6 +21,6 @@ make -C native-build gcc-cross CROSS_PREFIX=/opt
 ```
 
 
-Of course you have to use the correct adtools path (in this case installed in /opt)  
+Of course you have to use the correct cross compiler path (in this case installed in /usr)  
   
 After **make** you should have a working libstdc++ library
