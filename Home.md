@@ -21,4 +21,4 @@ The new structure is:
 In **library** folder the source code is organized by include when possible so if you are searching for a `stdio` function you will find it in `stdio` folder.
 
 In the test_programs folder you will find all examples and tests that are actually available for clib2.  
-There is also a _Makefile_ that will compile everything so you will be able to test them without compiling file by file. It will create a **build** directory with all compiled files
+There is also a _GNUMakefile.os4_ that will compile everything so you will be able to test them without compiling file by file. It will create a **build** directory with all compiled files
