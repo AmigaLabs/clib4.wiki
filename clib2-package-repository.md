@@ -68,8 +68,6 @@ exit 0
 
 With this example you can avoid the messages you get using `apt remove` command that warns you it can't remove the directories because they are not empty    
 
-If you want to find all files in `/usr` folder you can use something like `find ../usr -type f | cut -d . -f 3`  
-
 ### Package deb file
 
 After creating the correct tree you can use the `dpkg` to create the `.deb` package. For example:
