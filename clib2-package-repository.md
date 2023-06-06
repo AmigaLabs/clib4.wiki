@@ -68,6 +68,12 @@ exit 0
 
 With this example you can avoid the messages you get using `apt remove` command that warns you it can't remove the directories because they are not empty    
 
+To create a list of file to delete you can use a command like this (execute it in DEBIAN folder):
+
+`find ../usr -type f | sed 's/\//    rm -f \//' | cut -b 3- >files.txt`  
+
+This command will save in `files.txt` all files in _usr_ folder. Then, with **nano** command (for example), you can insert it in the postrm file
+
 ### Package deb file
 
 After creating the correct tree you can use the `dpkg` to create the `.deb` package. For example:
