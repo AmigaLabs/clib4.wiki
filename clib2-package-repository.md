@@ -28,9 +28,11 @@ Section: libdevel
 Description: GNU dbm for clib2  
 ```
 
-### Use postrm file
+### Use preinst/postrm file
 
-If you want to avoid the classic apt remove script you can use the `postrm` file like in this example:
+If you want to avoid the classic apt remove script you can use `preinst` and `postrm` files like in this example:
+
+*preinst* example:
 
 ```
 #!/bin/sh
@@ -38,7 +40,7 @@ If you want to avoid the classic apt remove script you can use the `postrm` file
 set -e
 
 case "$1" in
-  purge|remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+  install|upgrade|abort-upgrade)
     # remove only installed files
     rm -f /usr/ppc-amigaos/SDK/local/clib2/bin/gdbm_dump
     rm -f /usr/ppc-amigaos/SDK/local/clib2/bin/gdbm_load
@@ -52,6 +54,29 @@ case "$1" in
     rm -f /usr/ppc-amigaos/SDK/local/clib2/share/man/man1/gdbm_dump.1
     rm -f /usr/ppc-amigaos/SDK/local/clib2/share/man/man1/gdbm_load.1
     rm -f /usr/ppc-amigaos/SDK/local/clib2/share/man/man1/gdbmtool.1
+    
+;;
+
+*)
+    echo "preinst called with unknown argument \`$1'" >&2
+    exit 1
+;;
+esac
+
+#DEBHELPER#
+
+exit 0
+```
+
+*postrm* example:
+
+```
+#!/bin/sh
+
+set -e
+
+case "$1" in
+  purge|remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
     
 ;;
 
@@ -72,7 +97,7 @@ To create a list of file to delete you can use a command like this (execute it i
 
 `find ../usr -type f | sed 's/\//    rm -f \//' | cut -b 3- >files.txt`  
 
-This command will save in `files.txt` all files in _usr_ folder. Then, with **nano** command (for example), you can insert it in the postrm file
+This command will save in `files.txt` all files in _usr_ folder. Then, with **nano** command (for example), you can insert it in the **preinst** file
 
 ### Package deb file
 
