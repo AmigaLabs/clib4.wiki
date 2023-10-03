@@ -1,4 +1,4 @@
-To create automatically C code to be used into shared library version of clib2 you can use a small c# piece of code:
+To create automatically C code to be used into shared library version of clib4 you can use a small c# piece of code:
 
 ```
 using System;
@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace clib2
+namespace clib4
 {
     class Program
     {
@@ -20,7 +20,7 @@ namespace clib2
 
         static void Main(string[] args)
         {
-            string mainDir = @"D:\Sviluppo\Amiga\clib2\library\include";
+            string mainDir = @"D:\Sviluppo\Amiga\clib4\library\include";
             file = File.CreateText(@"D:\vectors.txt");
             file1 = File.CreateText(@"D:\interface.txt");
             file3 = File.CreateText(@"D:\stubs.txt");
@@ -65,14 +65,14 @@ namespace clib2
         // Insert logic for processing found files here.
         public static void ProcessFile(string path)
         {
-            if (path.EndsWith("\\dos.h") || path.Contains("clib2_io.h"))
+            if (path.EndsWith("\\dos.h") || path.Contains("clib4_io.h"))
                 return;
             if (path.EndsWith(".h"))
             {
                 Console.WriteLine("Processed file '{0}'.", path);
                 var lines = File.ReadAllLines(path);
-                var function = "\t/* " + path.Replace("D:\\Sviluppo\\Amiga\\clib2\\library\\include\\", "").Replace("\\", "/") + " */\n";
-                var signature1 = "\t/* " + path.Replace("D:\\Sviluppo\\Amiga\\clib2\\library\\include\\", "").Replace("\\", "/") + " */\n";
+                var function = "\t/* " + path.Replace("D:\\Sviluppo\\Amiga\\clib4\\library\\include\\", "").Replace("\\", "/") + " */\n";
+                var signature1 = "\t/* " + path.Replace("D:\\Sviluppo\\Amiga\\clib4\\library\\include\\", "").Replace("\\", "/") + " */\n";
                 int functionsFound = 0;
                 foreach (var line in lines)
                 {
@@ -114,8 +114,8 @@ namespace clib2
                             linelen = ("\t" + (type.EndsWith("*") ? type + " " : type) + "(* " + functionName + ") (" + (sign.StartsWith("(") ? sign.Substring(1) : sign)).Length;
                             signature1 += string.Concat(Enumerable.Repeat(" ", 145 - linelen)) + " /* " + stub + " */\n";
                             /* Create Stub */
-                            linelen = ("Clib2Call(" + functionName + ", " + stub + ");").Length;
-                            file3.WriteLine("Clib2Call(" + functionName + ", " + stub + ");");
+                            linelen = ("Clib4Call(" + functionName + ", " + stub + ");").Length;
+                            file3.WriteLine("Clib4Call(" + functionName + ", " + stub + ");");
                         }
                         else
                             Console.WriteLine("Skipped line '{0}'.", line);
@@ -135,14 +135,14 @@ namespace clib2
 }
 ```
 
-`mainDir` is the directory where clib2 source code is. `file`, `file1 `and `file3 `contain respectively vectors, interface and stubs calls.
+`mainDir` is the directory where clib4 source code is. `file`, `file1 `and `file3 `contain respectively vectors, interface and stubs calls.
 Chnage the file path where you want to create these files.  
 
 
 Then you can replace:
-* The content of `shared_library/clib2_vectors.h` in `static void *main_vectors[]` array starting after latest `(void *) (LIB_Reserved),` with `file` content.
-* The content of `shared_library/interface.h` in `struct Clib2IFace` starting after `void (* internal5)(void);  //116` with `file1` content.
+* The content of `shared_library/clib4_vectors.h` in `static void *main_vectors[]` array starting after latest `(void *) (LIB_Reserved),` with `file` content.
+* The content of `shared_library/interface.h` in `struct Clib4IFace` starting after `void (* internal5)(void);  //116` with `file1` content.
 * The content of `shared_library/stubs.c` starting after `/* Script created stubs */` with file3 content.
 
 
-The process is possible thanks to `extern` calls present into clib2 include files
+The process is possible thanks to `extern` calls present into clib4 include files
