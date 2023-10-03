@@ -1,6 +1,6 @@
 ## Using open() with directories
 
-A new feature on clib2 is the possibility to open() a directory.
+A new feature on clib4 is the possibility to open() a directory.
 Of course you can't read() or write() on the directory but you can access the directory using fstat() function for example.
 
 New flags are now supported by open:
