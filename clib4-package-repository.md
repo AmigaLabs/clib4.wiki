@@ -4,7 +4,7 @@ clib4 now has a working in progress ubuntu package repository.
 
 To use it you have to:
 
-1) Download the [public key](https://clib4pkg.amigasoft.net/ubuntu/clib2.gpg) using this command `curl -fsSL https://clib4pkg.amigasoft.net/ubuntu/clib4.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/clib4.gpg`
+1) Download the [public key](https://clib4pkg.amigasoft.net/ubuntu/clib4.gpg) using this command `curl -fsSL https://clib4pkg.amigasoft.net/ubuntu/clib4.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/clib4.gpg`
 2) Add repository using: `echo "deb https://clib4pkg.amigasoft.net/ubuntu/ focal main" | sudo tee /etc/apt/sources.list.d/clib4.list`.
 3) Execute `apt update`
 
