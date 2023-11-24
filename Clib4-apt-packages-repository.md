@@ -1,6 +1,6 @@
 # CLIB4 apt repository
 
-clib4 now has a working in progress ubuntu package repository.
+clib4 now has a working in progress ubuntu packages repository.
 
 To use it you have to:
 
