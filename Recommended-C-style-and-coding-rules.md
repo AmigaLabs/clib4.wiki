@@ -1,5 +1,3 @@
-# Recommended C style and coding rules
-
 This document describes C code style used in clib4 library.
 
 ## Table of Contents
