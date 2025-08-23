@@ -32,5 +32,11 @@ Description: GNU dbm for clib4
 
 After creating the correct tree you can use the `dpkg` to create the `.deb` package. For example:
 
-`dpkg --build gdbm_1.19_amd64`
+`dpkg --build gdbm_1.19_amd64`  
+
+To build compatible files for apt for OS4 use this:
+
+`dpkg-deb -Zxz --build gdbm_1.19_amd64`  
+
+So you can avoid to use zstd compression that at moment is not supported by **libarchive**
 
